@@ -11,7 +11,10 @@ Two diagnostic probes before drawing conclusions.
    across the substrate range instead of at one point.
 """
 
+import os
 import numpy as np
+os.makedirs('results', exist_ok=True)
+os.makedirs('figures', exist_ok=True)
 from dataclasses import replace
 from curcuminoid_model import (
     Params, steady_state_ratio, derivatives,
@@ -20,7 +23,7 @@ from curcuminoid_model import (
 from scipy.integrate import solve_ivp
 from analysis import TARGET_MOLAR, fit_error
 
-frac = float(np.load("/home/claude/active_fraction.npy")[0])
+frac = float(np.load("results/active_fraction.npy")[0])
 BASE = replace(Params(), E_dcs=frac, E_curs=frac)
 
 
@@ -141,7 +144,7 @@ the feruloyl-CoA it spares is not converted by CURS either, because CURS
 needs the diketide DCS failed to make.
 """)
 
-np.savez("/home/claude/probe_results.npz",
+np.savez("results/probe_results.npz",
          allostery_rows=np.array(rows),
          best_ratio=best["ratio"], best_pen=best["pen"],
          best_frac=best["frac"], best_err=best["err"],

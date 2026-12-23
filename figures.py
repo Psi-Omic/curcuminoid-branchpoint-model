@@ -8,7 +8,10 @@ p-coumaroyl-CoA but at a lower efficiency"). So the meaningful question is
 what the model can do SUBJECT TO that constraint.
 """
 
+import os
 import numpy as np
+os.makedirs('results', exist_ok=True)
+os.makedirs('figures', exist_ok=True)
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -17,7 +20,7 @@ from curcuminoid_model import Params, steady_state_ratio, derivatives, hill, iF,
 from scipy.integrate import solve_ivp
 from analysis import TARGET_MOLAR, fit_error
 
-frac = float(np.load("/home/claude/active_fraction.npy")[0])
+frac = float(np.load("results/active_fraction.npy")[0])
 BASE = replace(Params(), E_dcs=frac, E_curs=frac)
 
 INK = "#1b1b1b"
@@ -103,7 +106,7 @@ ax.annotate(f"{TARGET_MOLAR[2]/max(best['ratio'][2],1e-9):.1f}x\nshortfall",
 fig.suptitle("In vitro kinetics cannot reproduce the curcuminoid profile of turmeric",
              fontsize=11.5, x=0.012, ha="left", weight="bold")
 fig.tight_layout(rect=[0, 0, 1, 0.94])
-fig.savefig("/home/claude/fig1_ratio_gap.png", dpi=190)
+fig.savefig("figures/fig1_ratio_gap.png", dpi=190)
 print("wrote fig1_ratio_gap.png")
 
 # ---------------------------------------------------------------------------
@@ -128,7 +131,7 @@ ax.set_title("Where cooperativity changes the rate", fontsize=10, loc="left")
 ax.legend(frameon=False, fontsize=8, loc="lower right")
 
 ax = axes[1]
-rows = np.load("/home/claude/probe_results.npz")["allostery_rows"]
+rows = np.load("results/probe_results.npz")["allostery_rows"]
 F0s, c18, c10, delta = rows[:, 0], rows[:, 1], rows[:, 2], rows[:, 3]
 cols = [C_CUR if d < 0 else "#2E7D32" for d in delta]
 ax.bar(range(len(F0s)), delta, color=cols, alpha=0.85)
@@ -146,7 +149,7 @@ ax.text(6.0, 18, "above S50: helps", fontsize=8, ha="center", color="#2E7D32")
 fig.suptitle("DCS cooperativity does not spare substrate at low concentration",
              fontsize=11.5, x=0.012, ha="left", weight="bold")
 fig.tight_layout(rect=[0, 0, 1, 0.94])
-fig.savefig("/home/claude/fig2_allostery.png", dpi=190)
+fig.savefig("figures/fig2_allostery.png", dpi=190)
 print("wrote fig2_allostery.png")
 
 # ---------------------------------------------------------------------------
@@ -183,10 +186,10 @@ ax2.text(1.4, TARGET_MOLAR[2] - 0.022, "observed BDMC — never reached",
 ax.set_title("The gap survives the one unmeasured parameter",
              fontsize=11, loc="left", weight="bold", pad=12)
 fig.tight_layout()
-fig.savefig("/home/claude/fig3_sensitivity.png", dpi=190)
+fig.savefig("figures/fig3_sensitivity.png", dpi=190)
 print("wrote fig3_sensitivity.png")
 
-np.savez("/home/claude/final_results.npz",
+np.savez("results/final_results.npz",
          best_ratio=best["ratio"], best_pen=best["pen"], best_frac=best["frac"],
          best_err=best["err"], max_bdmc=max_bdmc_constrained,
          target=TARGET_MOLAR, pens=pens, fps=fps, bdmcs=bdmcs)

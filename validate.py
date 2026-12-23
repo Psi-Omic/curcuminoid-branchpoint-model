@@ -9,7 +9,10 @@ Two checks:
 Run with: python3 -I validate.py
 """
 
+import os
 import numpy as np
+os.makedirs('results', exist_ok=True)
+os.makedirs('figures', exist_ok=True)
 from dataclasses import replace
 from curcuminoid_model import (
     Params, simulate, derivatives, SPECIES,
@@ -155,7 +158,7 @@ and report it.
   absolute flux only. All ratio conclusions below are independent of it.
 """)
 
-    np.save("/home/claude/active_fraction.npy", np.array([frac]))
+    np.save("results/active_fraction.npy", np.array([frac]))
     return frac
 
 

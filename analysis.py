@@ -11,7 +11,10 @@ Analyses on the DCS/CURS branch-point model.
 Run with: python3 analysis.py
 """
 
+import os
 import numpy as np
+os.makedirs('results', exist_ok=True)
+os.makedirs('figures', exist_ok=True)
 from dataclasses import replace
 from curcuminoid_model import Params, steady_state_ratio, derivatives, iF, iP, iM, iDf, iDp, iCUR, iDMC, iBDMC
 from scipy.integrate import solve_ivp
@@ -181,14 +184,14 @@ Spread: {max(fps)/min(fps):.2f}x
 
 
 if __name__ == "__main__":
-    frac = float(np.load("/home/claude/active_fraction.npy")[0])
+    frac = float(np.load("results/active_fraction.npy")[0])
     p = replace(Params(), E_dcs=frac, E_curs=frac)
 
     res = invert(p)
     allo = allostery_test(p)
     sens = sensitivity(p)
 
-    np.savez("/home/claude/results.npz",
+    np.savez("results/results.npz",
              fracs=res["fracs"], ratios=res["ratios"], errs=res["errs"],
              best_frac=res["best_frac"], FP=res["FP"],
              target=TARGET_MOLAR,
